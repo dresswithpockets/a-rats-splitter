@@ -2,10 +2,6 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RatSplitter.Game", "RatSplitter.Game\RatSplitter.Game.csproj", "{455C138E-BCBA-44C7-8B38-2477BB6DAA10}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RatSplitter.Listener", "RatSplitter.Listener\RatSplitter.Listener.csproj", "{0B1AB8C8-8526-4687-B017-AE0DD67EB13D}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RatSplitter.Core", "RatSplitter.Core\RatSplitter.Core.csproj", "{6502680E-336B-4965-B7B3-6274BA545DED}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WireFrameCamera", "WireFrameCamera\WireFrameCamera.csproj", "{F950274C-2991-449A-AA46-8329FE987171}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaveFileDecrypter", "SaveFileDecrypter\SaveFileDecrypter.csproj", "{71CECCB6-5DEE-4C17-8141-26C83489F16C}"
@@ -20,14 +16,6 @@ Global
 		{455C138E-BCBA-44C7-8B38-2477BB6DAA10}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{455C138E-BCBA-44C7-8B38-2477BB6DAA10}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{455C138E-BCBA-44C7-8B38-2477BB6DAA10}.Release|Any CPU.Build.0 = Release|Any CPU
-		{0B1AB8C8-8526-4687-B017-AE0DD67EB13D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0B1AB8C8-8526-4687-B017-AE0DD67EB13D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0B1AB8C8-8526-4687-B017-AE0DD67EB13D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{0B1AB8C8-8526-4687-B017-AE0DD67EB13D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{6502680E-336B-4965-B7B3-6274BA545DED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6502680E-336B-4965-B7B3-6274BA545DED}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6502680E-336B-4965-B7B3-6274BA545DED}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6502680E-336B-4965-B7B3-6274BA545DED}.Release|Any CPU.Build.0 = Release|Any CPU
 		{F950274C-2991-449A-AA46-8329FE987171}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F950274C-2991-449A-AA46-8329FE987171}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F950274C-2991-449A-AA46-8329FE987171}.Release|Any CPU.ActiveCfg = Release|Any CPU
