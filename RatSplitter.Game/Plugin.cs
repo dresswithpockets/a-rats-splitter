@@ -45,6 +45,7 @@ public sealed class Plugin : BaseUnityPlugin
     private static ConfigEntry<string> _resetOnLevel = null!;
     private static ConfigEntry<bool> _splitOnIntroQuote = null!;
     private static ConfigEntry<SplitInfo> _splitInfo = null!;
+    private static ConfigEntry<bool> _autoClickDialogue = null!;
     
     private static bool _gameTimePaused;
     private static int _currentSplitIndex;
@@ -73,6 +74,9 @@ public sealed class Plugin : BaseUnityPlugin
             "Splits",
             new SplitInfo(Array.Empty<Split>()),
             "The sequence of splits to fire splits on");
+
+        _autoClickDialogue = Config.Bind("Dialogue", "AutoClick", true,
+            "If true, will skip through dialogue as if using an auto-clicker.");
 
         foreach (var split in _splitInfo.Value.Splits)
             Logger.LogInfo(split.ToString());
@@ -113,6 +117,11 @@ public sealed class Plugin : BaseUnityPlugin
             Logger.LogInfo($"Has DialogueManager: {(bool)GameManager.instance.generalDialogueManager}");
             Logger.LogInfo($"Is Dialoguing: {RatMovement.dialoguing}");
         }
+        if (GameManager.instance && _autoClickDialogue.Value && RatMovement.dialoguing)
+        {
+            var keyboard = InputSystem.GetDevice<Keyboard>();
+            PressAndRelease(keyboard.eKey);
+        }
         
         if (Input.GetKeyDown(KeyCode.F5))
             Config.Reload();
@@ -143,6 +152,23 @@ public sealed class Plugin : BaseUnityPlugin
         
         _client?.Dispose();
         _harmony?.UnpatchSelf();
+    }
+
+    private void PressAndRelease(ButtonControl control, double time = -1, double timeOffset = 0)
+    {
+        Set(control, 1f, time, timeOffset, true);
+        Set(control, 0f, time, timeOffset, false);
+    }
+
+    private void Set<TValue>(InputControl<TValue> control, TValue state, double time = -1, double timeOffset = 0, bool queueEventOnly = false)
+        where TValue : struct
+    {
+        using var _ = DeltaStateEvent.From(control, out var eventPtr);
+        eventPtr.time = (time >= 0 ? time : InputState.currentTime) + timeOffset;
+        control.WriteValueIntoEvent(state, eventPtr);
+        InputSystem.QueueEvent(eventPtr);
+        if (!queueEventOnly)
+            InputSystem.Update();
     }
 
     private static DialogueItem? DialogueToRecord(Dialogue dialogue)
